@@ -39,9 +39,9 @@
 
 <section class="trailer" id="trailer">
   <h2 class="oculto">Trailer</h2>
-  <div class="tela">
-    <video id="filme" src="video/trailer.mp4" poster="img/trailer.jpg" preload="none" playsinline></video>
-    <button id="tocar" type="button">
+  <div class="tela" data-filme="trailer">
+    <video id="filme" poster="img/trailer.jpg" preload="none" playsinline></video>
+    <button type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg>
       <span>Trailer <small>1:16, com som</small></span>
     </button>
@@ -53,7 +53,13 @@
     <h2>Doca 9</h2>
     <p>Levaram o carro do Ren para um galpão no porto. Você entra de farol apagado, sai com o Lexus e foge atrás da Aya, que vai na frente com o seu carro.</p>
   </div>
-  <video class="fuga" src="video/doca9.mp4" poster="img/doca9.jpg" preload="none" controls playsinline aria-label="Fuga da Doca 9, com som"></video>
+  <div class="tela" data-filme="doca9">
+    <video poster="img/doca9.jpg" preload="none" playsinline></video>
+    <button type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg>
+      <span>A fuga <small>0:33, com som</small></span>
+    </button>
+  </div>
 </section>
 
 <section class="mapa" id="mapa">

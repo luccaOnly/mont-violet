@@ -68,17 +68,42 @@ const abertura = $('.filme');
 if (calmo) { abertura.autoplay = false; abertura.pause(); }
 vigia.observe(abertura);
 
-// Trailer
-const filme = $('#filme'), tela = $('.tela');
-function tocar() { tela.classList.add('tocando'); filme.controls = true; filme.play().catch(() => {}); }
-$('#tocar').onclick = tocar;
-$('#verTrailer').addEventListener('click', tocar);
-
-// Um som de cada vez.
-const fuga = document.querySelector('.fuga');
-filme.addEventListener('play', () => fuga.pause());
-fuga.addEventListener('play', () => filme.pause());
-
+// Trailer e fuga. Cada um fica guardado em três pedaços (o GitHub não aceita arquivo grande pela página); aqui eles são juntados.
+const telas = [...document.querySelectorAll('.tela')];
+async function tocar(tela) {
+  const v = tela.querySelector('video'), aviso = tela.querySelector('small');
+  telas.forEach(t => { if (t !== tela) t.querySelector('video').pause(); });
+  if (tela.dataset.pronto) { v.play().catch(() => {}); return; }
+  if (tela.dataset.baixando) return;
+  tela.dataset.baixando = '1';
+  const antes = aviso.textContent;
+  aviso.textContent = 'Carregando…';
+  try {
+    const partes = await Promise.all([1, 2, 3].map(n => fetch(`video/${tela.dataset.filme}.${n}.bin`).then(r => { if (!r.ok) throw r.status; return r; })));
+    const total = partes.reduce((s, r) => s + Number(r.headers.get('content-length')), 0);
+    let veio = 0;
+    const dados = await Promise.all(partes.map(async r => {
+      const le = r.body.getReader(), p = [];
+      for (;;) {
+        const { done, value } = await le.read();
+        if (done) return new Blob(p);
+        p.push(value); veio += value.length;
+        if (total) aviso.textContent = `Carregando ${Math.min(99, Math.round(veio / total * 100))}%`;
+      }
+    }));
+    v.src = URL.createObjectURL(new Blob(dados, { type: 'video/mp4' }));
+    tela.dataset.pronto = '1';
+    tela.classList.add('tocando'); v.controls = true;
+    v.play().catch(() => {});
+  } catch { aviso.textContent = 'Não carregou. Clique para tentar de novo.'; }
+  delete tela.dataset.baixando;
+  if (tela.dataset.pronto) aviso.textContent = antes;
+}
+for (const t of telas) {
+  t.querySelector('button').onclick = () => tocar(t);
+  t.querySelector('video').addEventListener('play', () => telas.forEach(o => { if (o !== t) o.querySelector('video').pause(); }));
+}
+$('#verTrailer').addEventListener('click', () => tocar(telas[0]));
 const topo = $('#topo');
 const rolou = () => topo.classList.toggle('solido', scrollY > innerHeight * .6);
 addEventListener('scroll', rolou, { passive: true }); rolou();
