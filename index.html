@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mont Violet</title>
+<meta name="description" content="Jogo de corrida noturna no Japão, para PC. Em desenvolvimento.">
+<meta name="theme-color" content="#08060b">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <a href="#inicio" class="marca"><img src="img/logo.png" alt="Mont Violet" width="1472" height="630"></a>
+  <nav>
+    <a href="#trailer">Trailer</a>
+    <a href="#missao">Doca 9</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#carros">Carros</a>
+    <a href="#spoilers">Spoilers</a>
+  </nav>
+</header>
+
+<main>
+<section class="abertura" id="inicio">
+  <video class="filme" src="video/abertura.mp4" poster="img/abertura.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="abertura-texto">
+    <h1><img src="img/logo.png" alt="Mont Violet" width="1472" height="630"></h1>
+    <p>Jogo de corrida noturna no Japão, para PC.</p>
+    <div class="botoes">
+      <a class="botao claro" href="#trailer" id="verTrailer">Ver o trailer</a>
+      <a class="botao" href="#missao">Ver a Doca 9</a>
+    </div>
+  </div>
+</section>
+
+<section class="trailer" id="trailer">
+  <h2 class="oculto">Trailer</h2>
+  <div class="tela">
+    <video id="filme" src="video/trailer.mp4" poster="img/trailer.jpg" preload="none" playsinline></video>
+    <button id="tocar" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20.5 12z"/></svg>
+      <span>Trailer <small>1:16, com som</small></span>
+    </button>
+  </div>
+</section>
+
+<section class="missao" id="missao">
+  <div class="cabeca">
+    <h2>Doca 9</h2>
+    <p>Levaram o carro do Ren para um galpão no porto. Você entra de farol apagado, sai com o Lexus e foge atrás da Aya, que vai na frente com o seu carro.</p>
+  </div>
+  <video class="fuga" src="video/doca9.mp4" poster="img/doca9.jpg" preload="none" controls playsinline aria-label="Fuga da Doca 9, com som"></video>
+</section>
+
+<section class="mapa" id="mapa">
+  <div class="cabeca">
+    <h2>Uma volta de 30 km</h2>
+    <p>A pista sai do centro, pega a via expressa, cruza a baía, atravessa o túnel e sobe a serra. Depois desce de volta para a cidade, sem tela de carregamento no caminho.</p>
+  </div>
+  <figure class="lugar largo">
+    <img src="img/tokyo.jpg" alt="RX-7 e M4 com neon roxo num cruzamento molhado, vistos de cima" width="1920" height="840" loading="lazy">
+    <figcaption class="placa verde"><b lang="ja">中心街</b><strong>Centro</strong><span>Letreiros, chuva e trânsito</span></figcaption>
+  </figure>
+  <figure class="noMapa">
+    <img src="img/mapa.jpg" alt="Mapa do jogo: a serra em cima, a baía embaixo e a cidade à direita" width="1392" height="1080" loading="lazy">
+    <figcaption>O mapa da pausa. O que você ainda não achou aparece como um ponto de interrogação.</figcaption>
+  </figure>
+  <div class="dupla">
+    <figure class="lugar">
+      <img src="img/ponte.jpg" alt="M4 na via expressa, com a baía ao lado" width="1920" height="840" loading="lazy">
+      <figcaption class="placa verde"><b lang="ja">虹紫橋</b><strong>Nijishi Bridge</strong><span>Onde dá para passar dos 300</span></figcaption>
+    </figure>
+    <figure class="lugar">
+      <img src="img/serra.jpg" alt="Dois carros numa curva molhada entre cerejeiras floridas" width="1920" height="840" loading="lazy">
+      <figcaption class="placa azul"><b lang="ja">桜峠</b><strong>Sakura Pass</strong><span>Curva fechada e pista molhada</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="carros" id="carros">
+  <div class="palco" id="palco">
+    <img id="carroFoto" src="img/m4.jpg" alt="BMW M4 Competition na chuva" width="1920" height="840">
+    <div class="palco-texto" aria-live="polite">
+      <p id="carroMarca">BMW</p>
+      <h2 id="carroNome">M4 Competition</h2>
+      <dl id="carroFicha"></dl>
+    </div>
+  </div>
+  <div class="garagem" id="garagem" role="group" aria-label="Escolher carro"></div>
+</section>
+
+<section class="spoilers" id="spoilers">
+  <div class="cabeca">
+    <h2>Spoilers</h2>
+    <p>O jogo tem três noites de história e a missão da doca. Estas cenas entregam parte delas, inclusive um final, então só abre se quiser.</p>
+  </div>
+  <div class="cenas" id="cenas"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="rodape">
+    <img src="img/logo.png" alt="Mont Violet" width="1472" height="630" loading="lazy">
+    <p>Projeto de fã, em desenvolvimento desde 22 de dezembro de 2026. Sem ligação com as marcas dos carros que aparecem nele. Todas as imagens foram gravadas no próprio jogo.</p>
+    <details>
+      <summary>Quem fez as peças que o jogo usa</summary>
+      <p><b>Carros:</b> Ricy (M4 e Mustang), Black Snow (Gallardo, 911 GT3 RS e viatura), Pooya_dh (Supra), Ddiaz Design (RX-7 e Lexus LFA), VTDAT23 (Skyline R34), Daniel Zhabotinsky, Kucing Garage, ActsOfDoge e alwayshasbean (trânsito).</p>
+      <p><b>Personagens:</b> Aya, a partir de "Dasiy Wong", de aribb, com cabelo, roupa e movimento adaptados. O Ren foi feito para o jogo.</p>
+      <p><b>Cidade:</b> abhayexe, gunn24, B0rn2D13, Pasha, 99.Miles, nishimine0223, DrCG, Lit For 20, Christian Camelo, Frid.blend, ditovirnantio, YD Visual, zebadiahsantos, own.guest, speedtwo, RM02, PauloWardson, NextSpring e Elbolilloduro.</p>
+      <p><b>Serra:</b> Jogoss, Sereib, LoneFennec, Joan Tieu, Jainesh Pathak, Sahir Virmani, Abel Gamero, K, Erik Kinč, t_c., erlangga da, dariiiii e Wenedi.</p>
+      <p><b>Som:</b> Andreabarata, richwise, magnuswaker, qubodup, audible-edge, beansqueso31, cheesepuff, VacekH, jerry.berumen, editboy23, Fuser10, KCMIR0, Joseph Sardin, cognito perceptu, Fission9, Turrus e JovianSounds.</p>
+      <p>Modelos do Sketchfab, sons do Freesound e do BigSoundBank, texturas do Poly Haven e do ambientCG, adaptados para o jogo. Voz e alguns efeitos feitos no ElevenLabs, música do trailer feita no Suno.</p>
+    </details>
+  </div>
+</footer>
+
+<script src="pagina.js"></script>
+</body>
+</html>
